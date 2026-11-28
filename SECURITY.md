@@ -8,7 +8,7 @@ ToonHub is a client-side React application (Vite). It has no backend, no databas
 
 ### 1. Secrets
 
-- **Gitleaks** blocks commits containing secrets (pre-commit hook) and scans the full history in CI.
+- **Gitleaks** blocks commits containing secrets (pre-commit hook) and scans the commits of every pull request in CI.
 - `eslint-plugin-no-secrets` flags high-entropy strings in the source.
 
 ### 2. Dependencies
@@ -17,7 +17,7 @@ ToonHub is a client-side React application (Vite). It has no backend, no databas
 - **Dependabot** opens pull requests for vulnerable and outdated dependencies, including GitHub Actions.
 - `only-allow` enforces pnpm, and the lockfile is installed with `--frozen-lockfile` in CI.
 - pnpm blocks dependency install scripts unless allowed by name (`allowBuilds`).
-- `engineStrict` and `devEngines` require a patched Node.js version.
+- `engines` and `devEngines` require a patched Node.js version, and `engineStrict` makes the install fail instead of warn when the Node version does not satisfy the `engines` of the project or its dependencies.
 
 ### 3. Static and dynamic analysis
 
