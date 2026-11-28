@@ -15,6 +15,7 @@
 		"test:types": "tsc -b",
 		"security:audit": "pnpm audit --prod",
 		"security:scan": "gitleaks detect --source . -v",
+		"security:check": "pnpm run security:audit && pnpm run security:scan && pnpm run format:check && pnpm run lint && pnpm run lint:deps && pnpm run test:types",
 		"prepare": "husky",
 		"lint:deps": "depcruise src"
 	},
