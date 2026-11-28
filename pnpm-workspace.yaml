@@ -2,3 +2,4 @@ allowBuilds:
   unrs-resolver: false
 overrides:
   eslint-plugin-import-x>minimatch: ^11.0.1
+engineStrict: true
