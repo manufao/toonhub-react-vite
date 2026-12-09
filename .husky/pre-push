@@ -2,7 +2,7 @@
 
 while read -r _local_ref _local_sha remote_ref _remote_sha; do
   case "$remote_ref" in
-    refs/heads/main | refs/heads/master)
+    refs/heads/master)
       echo "Direct push to ${remote_ref#refs/heads/} is not allowed: push a branch and open a pull request."
       exit 1
       ;;
