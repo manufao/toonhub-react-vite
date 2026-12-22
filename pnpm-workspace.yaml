@@ -3,3 +3,15 @@ allowBuilds:
 overrides:
   eslint-plugin-import-x>minimatch: ^11.0.1
 engineStrict: true
+
+# Supply chain: wait 7 days before installing a new release (like the
+# Dependabot cooldown), refuse a release whose publishing trust drops, and
+# refuse transitive dependencies from git or tarball URLs.
+minimumReleaseAge: 10080
+trustPolicy: no-downgrade
+blockExoticSubdeps: true
+# semver@6.3.1 (pulled in by @babel/core) is the 2023 backport of a ReDoS fix
+# to the 6.x line, published without the provenance of the 7.5 releases:
+# flagged as a trust downgrade, not a takeover. This exact version only.
+trustPolicyExclude:
+  - 'semver@6.3.1'
