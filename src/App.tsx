@@ -1,8 +1,8 @@
 import {
 	Carousel,
-	DiscoverLink,
 	Grain,
 	Headline,
+	HomeLink,
 	Intro,
 	NavButtons,
 	TopLabel
@@ -33,7 +33,7 @@ export default function App() {
 					/>
 				</div>
 
-				<DiscoverLink />
+				<HomeLink />
 			</section>
 		</main>
 	);
